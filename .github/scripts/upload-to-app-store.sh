@@ -1,12 +1,16 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+missing=()
 for name in APPLE_BUNDLE_ID APPLE_TEAM_ID APPLE_API_KEY_ID APPLE_API_ISSUER_ID APPLE_API_KEY_P8; do
   if [[ -z ${!name:-} ]]; then
-    printf 'Configure %s in the app-store GitHub environment.\n' "$name" >&2
-    exit 1
+    missing+=("$name")
   fi
 done
+if (( ${#missing[@]} )); then
+  printf 'Missing from the app-store GitHub environment: %s\n' "${missing[*]}" >&2
+  exit 1
+fi
 
 if [[ ! "$APPLE_API_KEY_P8" == *"BEGIN PRIVATE KEY"* ]]; then
   printf 'APPLE_API_KEY_P8 must contain the downloaded App Store Connect .p8 file.\n' >&2
