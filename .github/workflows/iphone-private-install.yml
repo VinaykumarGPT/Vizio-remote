@@ -1,0 +1,39 @@
+name: iPhone personal install
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: macos-26
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - name: Build and package for an iPhone
+        shell: bash
+        run: |
+          set -euo pipefail
+          staging="$(mktemp -d "$RUNNER_TEMP/vizio-remote.XXXXXX")"
+          trap 'rm -rf -- "$staging"' EXIT
+          xcodebuild build \
+            -project VizioRemote.xcodeproj -scheme VizioRemote \
+            -configuration Release -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath "$staging/build" \
+            CODE_SIGNING_ALLOWED=NO
+
+          mkdir -p "$staging/Payload" "$GITHUB_WORKSPACE/output"
+          ditto "$staging/build/Build/Products/Release-iphoneos/VizioRemote.app" \
+            "$staging/Payload/VizioRemote.app"
+          lipo -verify_arch arm64 "$staging/Payload/VizioRemote.app/VizioRemote"
+          ditto -c -k --keepParent "$staging/Payload" "$GITHUB_WORKSPACE/output/VizioRemote.ipa"
+          unzip -tq "$GITHUB_WORKSPACE/output/VizioRemote.ipa"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: VizioRemote-personal-install
+          path: output/VizioRemote.ipa
+          if-no-files-found: error
+          retention-days: 7

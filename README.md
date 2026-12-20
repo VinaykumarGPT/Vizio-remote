@@ -28,3 +28,7 @@ The included GitHub Actions workflow compiles the iPhone target on a hosted Mac 
 4. After Apple processes the upload, use TestFlight for device checks, then assign the processed build to the App Store version and submit it for review. Set the price to Free.
 
 The workflow stops at upload. Set up the App Store listing and submit it in App Store Connect.
+
+## Personal installation with a free Apple account
+
+The **iPhone personal install** GitHub Actions workflow produces a device `.ipa` without App Store signing. Download it from the run’s artifacts and use [SideStore](https://docs.sidestore.io/docs/installation/prerequisites) to sign it with your free Apple account and install it on your own iPhone. SideStore needs a computer for its initial setup. After setup, refresh the signing from SideStore on the iPhone before Apple’s seven-day personal provisioning expires.
