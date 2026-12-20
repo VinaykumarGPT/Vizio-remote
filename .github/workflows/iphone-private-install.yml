@@ -28,7 +28,7 @@ jobs:
           mkdir -p "$staging/Payload" "$GITHUB_WORKSPACE/output"
           ditto "$staging/build/Build/Products/Release-iphoneos/VizioRemote.app" \
             "$staging/Payload/VizioRemote.app"
-          lipo -verify_arch arm64 "$staging/Payload/VizioRemote.app/VizioRemote"
+          lipo "$staging/Payload/VizioRemote.app/VizioRemote" -verify_arch arm64
           ditto -c -k --keepParent "$staging/Payload" "$GITHUB_WORKSPACE/output/VizioRemote.ipa"
           unzip -tq "$GITHUB_WORKSPACE/output/VizioRemote.ipa"
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
