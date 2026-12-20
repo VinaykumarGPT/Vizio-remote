@@ -1,0 +1,170 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+		A10000000000000000000001 /* RemoteApp.swift in Sources */ = { isa = PBXBuildFile; fileRef = A20000000000000000000001; };
+		A10000000000000000000002 /* RemoteView.swift in Sources */ = { isa = PBXBuildFile; fileRef = A20000000000000000000002; };
+		A10000000000000000000003 /* RemoteModel.swift in Sources */ = { isa = PBXBuildFile; fileRef = A20000000000000000000003; };
+		A10000000000000000000004 /* SmartCast.swift in Sources */ = { isa = PBXBuildFile; fileRef = A20000000000000000000004; };
+		A10000000000000000000005 /* PairingStore.swift in Sources */ = { isa = PBXBuildFile; fileRef = A20000000000000000000005; };
+		A10000000000000000000006 /* Assets.xcassets in Resources */ = { isa = PBXBuildFile; fileRef = A20000000000000000000006; };
+
+		A20000000000000000000001 /* RemoteApp.swift */ = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteApp.swift; sourceTree = "<group>"; };
+		A20000000000000000000002 /* RemoteView.swift */ = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteView.swift; sourceTree = "<group>"; };
+		A20000000000000000000003 /* RemoteModel.swift */ = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteModel.swift; sourceTree = "<group>"; };
+		A20000000000000000000004 /* SmartCast.swift */ = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmartCast.swift; sourceTree = "<group>"; };
+		A20000000000000000000005 /* PairingStore.swift */ = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PairingStore.swift; sourceTree = "<group>"; };
+		A20000000000000000000006 /* Assets.xcassets */ = { isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A20000000000000000000007 /* Info.plist */ = { isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A20000000000000000000008 /* VizioRemote.app */ = { isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = VizioRemote.app; sourceTree = BUILT_PRODUCTS_DIR; };
+
+		A30000000000000000000001 /* Root */ = {
+			isa = PBXGroup;
+			children = (A30000000000000000000002, A30000000000000000000003,);
+			sourceTree = "<group>";
+		};
+		A30000000000000000000002 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				A20000000000000000000001, A20000000000000000000002, A20000000000000000000003,
+				A20000000000000000000004, A20000000000000000000005, A20000000000000000000006,
+				A20000000000000000000007,
+			);
+			path = VizioRemote;
+			sourceTree = "<group>";
+		};
+		A30000000000000000000003 /* Products */ = {
+			isa = PBXGroup;
+			children = (A20000000000000000000008,);
+			name = Products;
+			sourceTree = "<group>";
+		};
+
+		A40000000000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (A10000000000000000000001, A10000000000000000000002, A10000000000000000000003, A10000000000000000000004, A10000000000000000000005,);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A40000000000000000000002 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A40000000000000000000003 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (A10000000000000000000006,);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+
+		A50000000000000000000001 /* VizioRemote */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A70000000000000000000002;
+			buildPhases = (A40000000000000000000001, A40000000000000000000002, A40000000000000000000003,);
+			buildRules = ();
+			dependencies = ();
+			name = VizioRemote;
+			productName = VizioRemote;
+			productReference = A20000000000000000000008;
+			productType = "com.apple.product-type.application";
+		};
+
+		A60000000000000000000001 /* Project */ = {
+			isa = PBXProject;
+			attributes = { LastUpgradeCheck = 1600; };
+			buildConfigurationList = A70000000000000000000001;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (en, Base,);
+			mainGroup = A30000000000000000000001;
+			productRefGroup = A30000000000000000000003;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (A50000000000000000000001,);
+		};
+
+		A70000000000000000000001 /* Project Configurations */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (A80000000000000000000001, A80000000000000000000002,);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A70000000000000000000002 /* Target Configurations */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (A80000000000000000000003, A80000000000000000000004,);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+
+		A80000000000000000000001 /* Project Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				ENABLE_TESTABILITY = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		A80000000000000000000002 /* Project Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		A80000000000000000000003 /* Target Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = VizioRemote/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks",);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.localtvremote.viziosmartcast;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		A80000000000000000000004 /* Target Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = VizioRemote/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks",);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.localtvremote.viziosmartcast;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+	};
+	rootObject = A60000000000000000000001;
+}
